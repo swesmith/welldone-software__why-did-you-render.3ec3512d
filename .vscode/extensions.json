@@ -1,0 +1,17 @@
+
+{
+  "recommendations": [
+    "coenraads.bracket-pair-colorizer",
+    "dbaeumer.vscode-eslint",
+    "eamodio.gitlens",
+    "christian-kohler.npm-intellisense",
+    "vscode-icons-team.vscode-icons",
+    "jpoissonnier.vscode-styled-components",
+    "ofhumanbondage.react-proptypes-intellisense",
+    "christian-kohler.path-intellisense",
+    "saharavr.react-component-splitter",
+    "mhutchie.git-graph",
+    "dsznajder.es7-react-js-snippets",
+    "github.vscode-github-actions"
+  ]
+}

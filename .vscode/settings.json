@@ -1,0 +1,34 @@
+{
+  "editor.snippetSuggestions": "top",
+  "editor.trimAutoWhitespace": true,
+  "editor.tabSize": 2,
+  "editor.codeActionsOnSave": {
+    "source.fixAll": "explicit"
+  },
+
+  "eslint.validate": ["javascript", "javascriptreact", "typescript", "typescriptreact"],
+  "eslint.alwaysShowStatus": true,
+  "eslint.format.enable": true,
+  "eslint.codeActionsOnSave.mode": "problems",
+  "editor.formatOnSave": true,
+
+  "flow.enabled": false,
+
+  "typescript.tsdk": "./node_modules/typescript/lib",
+  "typescript.locale": "en",
+  "typescript.preferences.quoteStyle": "single",
+
+  "jestrunner.debugOptions": {"args": ["--watch"]},
+  "jestrunner.configPath": "jest.config.js",
+
+  "cSpell.words": [
+    "astring",
+    "lcov",
+    "nollup",
+    "postversion",
+    "Vitali",
+    "WDYR",
+    "welldone",
+    "Zaidman"
+  ],
+}
