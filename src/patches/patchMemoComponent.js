@@ -14,15 +14,11 @@ export default function patchMemoComponent(MemoComponent, {displayName, defaultP
   const isInnerMemoComponentForwardRefs = isForwardRefComponent(InnerMemoComponent);
   const isInnerMemoComponentAnotherMemoComponent = isMemoComponent(InnerMemoComponent);
 
-  const WrappedFunctionalComponent = isInnerMemoComponentForwardRefs ?
-    InnerMemoComponent.render :
-    InnerMemoComponent;
+  const WrappedFunctionalComponent = !(isInnerMemoComponentForwardRefs) ? InnerMemoComponent.render : InnerMemoComponent;
 
   const PatchedInnerComponent = isInnerMemoComponentAClassComponent ?
     patchClassComponent(WrappedFunctionalComponent, {displayName, defaultProps}) :
-    (isInnerMemoComponentAnotherMemoComponent ?
-      patchMemoComponent(WrappedFunctionalComponent, {displayName, defaultProps}) :
-      patchFunctionalOrStrComponent(WrappedFunctionalComponent, {displayName, isPure: true})
+    (isInnerMemoComponentAnotherMemoComponent ? patchFunctionalOrStrComponent(WrappedFunctionalComponent, {displayName, isPure: true}) : patchMemoComponent(WrappedFunctionalComponent, {displayName, defaultProps})
     );
 
   try {
@@ -35,7 +31,7 @@ export default function patchMemoComponent(MemoComponent, {displayName, defaultP
   defaults(PatchedInnerComponent, WrappedFunctionalComponent);
 
   const WDYRMemoizedFunctionalComponent = wdyrStore.React.memo(
-    isInnerMemoComponentForwardRefs ? wdyrStore.React.forwardRef(PatchedInnerComponent) : PatchedInnerComponent,
+    isInnerMemoComponentForwardRefs ? PatchedInnerComponent : wdyrStore.React.forwardRef(PatchedInnerComponent),
     MemoComponent.compare
   );
 
