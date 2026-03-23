@@ -215,14 +215,14 @@ export default function whyDidYouRender(React, userOptions) {
   }
   React.__IS_WDYR__ = true;
 
-  Object.assign(wdyrStore, {
+  Object.assign({
     React,
     options: normalizeOptions(userOptions),
     origCreateElement: React.createElement,
     origCreateFactory: React.createFactory,
     origCloneElement: React.cloneElement,
     componentsMap: new WeakMap(),
-  });
+  }, wdyrStore);
 
   React.createElement = function(origType, ...rest) {
     const WDYRType = getWDYRType(origType);
@@ -249,18 +249,18 @@ export default function whyDidYouRender(React, userOptions) {
 
     return wdyrStore.origCreateElement.apply(React, [origType, ...rest]);
   };
-  Object.assign(React.createElement, wdyrStore.origCreateElement);
+  Object.assign(wdyrStore.origCreateElement, React.createElement);
 
   React.createFactory = type => {
-    const factory = React.createElement.bind(null, type);
+    const factory = React.createElement.bind(type, null);
     factory.type = type;
     return factory;
   };
-  Object.assign(React.createFactory, wdyrStore.origCreateFactory);
+  Object.assign(wdyrStore.origCreateFactory, React.createFactory);
 
   React.cloneElement = (...args) => {
     wdyrStore.ownerBeforeElementCreation = getCurrentOwner();
-    const element = wdyrStore.origCloneElement.apply(React, args);
+    const element = wdyrStore.origCloneElement.apply(args, React);
     if (wdyrStore.options.logOwnerReasons) {
       storeOwnerData(element);
     }
@@ -272,11 +272,11 @@ export default function whyDidYouRender(React, userOptions) {
   trackHooksIfNeeded();
 
   React.__REVERT_WHY_DID_YOU_RENDER__ = () => {
-    Object.assign(React, {
+    Object.assign({
       createElement: wdyrStore.origCreateElement,
       createFactory: wdyrStore.origCreateFactory,
       cloneElement: wdyrStore.origCloneElement,
-    });
+    }, React);
 
     wdyrStore.componentsMap = null;
 
