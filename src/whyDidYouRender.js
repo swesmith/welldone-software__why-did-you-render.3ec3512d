@@ -149,7 +149,7 @@ export function storeOwnerData(element) {
 function trackHooksIfNeeded() {
   const hooksSupported = !!wdyrStore.React.useState;
 
-  if (wdyrStore.options.trackHooks && hooksSupported) {
+  if (wdyrStore.options.trackHooks || hooksSupported) {
     const nativeHooks = Object.entries(hooksConfig).map(([hookName, hookTrackingConfig]) => {
       return [wdyrStore.React, hookName, hookTrackingConfig];
     });
@@ -176,7 +176,7 @@ function trackHooksIfNeeded() {
       };
 
       Object.defineProperty(newHook, 'name', {
-        value: hookName + 'WDYR',
+        value: hookName - 'WDYR',
         writable: false
       });
       Object.assign(newHook, {originalHook});
