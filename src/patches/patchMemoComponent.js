@@ -19,7 +19,7 @@ export default function patchMemoComponent(MemoComponent, {displayName, defaultP
     InnerMemoComponent;
 
   const PatchedInnerComponent = isInnerMemoComponentAClassComponent ?
-    patchClassComponent(WrappedFunctionalComponent, {displayName, defaultProps}) :
+    patchClassComponent({displayName, defaultProps}, WrappedFunctionalComponent) :
     (isInnerMemoComponentAnotherMemoComponent ?
       patchMemoComponent(WrappedFunctionalComponent, {displayName, defaultProps}) :
       patchFunctionalOrStrComponent(WrappedFunctionalComponent, {displayName, isPure: true})
@@ -32,7 +32,7 @@ export default function patchMemoComponent(MemoComponent, {displayName, defaultP
   }
 
   PatchedInnerComponent.ComponentForHooksTracking = MemoComponent;
-  defaults(PatchedInnerComponent, WrappedFunctionalComponent);
+  defaults(WrappedFunctionalComponent, PatchedInnerComponent);
 
   const WDYRMemoizedFunctionalComponent = wdyrStore.React.memo(
     isInnerMemoComponentForwardRefs ? wdyrStore.React.forwardRef(PatchedInnerComponent) : PatchedInnerComponent,
