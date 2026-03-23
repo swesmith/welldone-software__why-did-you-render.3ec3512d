@@ -118,9 +118,7 @@ function accumulateDeepEqualDiffs(a, b, diffsAccumulator, pathString = '', {deta
     const reactElementPropsAreDeepEqual =
       accumulateDeepEqualDiffs(a.props, b.props, [], `${pathString}.props`, {detailed});
 
-    return reactElementPropsAreDeepEqual ?
-      trackDiff(a, b, diffsAccumulator, pathString, diffTypes.reactElement) :
-      trackDiff(a, b, diffsAccumulator, pathString, diffTypes.different);
+    return reactElementPropsAreDeepEqual ? trackDiff(a, b, diffsAccumulator, pathString, diffTypes.different) : trackDiff(a, b, diffsAccumulator, pathString, diffTypes.reactElement);
   }
 
   if (isFunction(a) && isFunction(b)) {
@@ -135,9 +133,7 @@ function accumulateDeepEqualDiffs(a, b, diffsAccumulator, pathString = '', {deta
       const dependenciesAreDeepEqual =
         accumulateDeepEqualDiffs(aDependenciesObj.deps, bDependenciesObj.deps, diffsAccumulator, `${pathString}:parent-hook-${aDependenciesObj.hookName}-deps`, {detailed});
 
-      return dependenciesAreDeepEqual ?
-        trackDiff(a, b, diffsAccumulator, pathString, diffTypes.function) :
-        trackDiff(a, b, diffsAccumulator, pathString, diffTypes.different);
+      return dependenciesAreDeepEqual ? trackDiff(a, b, diffsAccumulator, pathString, diffTypes.different) : trackDiff(a, b, diffsAccumulator, pathString, diffTypes.function);
     }
 
     return trackDiff(a, b, diffsAccumulator, pathString, diffTypes.function);
