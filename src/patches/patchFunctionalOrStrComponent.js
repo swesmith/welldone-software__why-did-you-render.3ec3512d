@@ -23,26 +23,7 @@ export default function patchFunctionalOrStrComponent(FunctionalOrStringComponen
     const nextOwner = wdyrStore.ownerBeforeElementCreation;
     prevOwnerRef.current = nextOwner;
 
-    if (prevProps) {
-      const updateInfo = getUpdateInfo({
-        Component: FunctionalComponent,
-        displayName,
-        prevOwner,
-        nextOwner,
-        prevProps,
-        nextProps,
-      });
-
-      const notifiedByHooks = (
-        !updateInfo.reason.propsDifferences || (
-          (isPure && updateInfo.reason.propsDifferences.length === 0)
-        )
-      );
-
-      if (!notifiedByHooks) {
-        wdyrStore.options.notifier(updateInfo);
-      }
-    }
+  
 
     return FunctionalComponent(nextProps, refMaybe, ...args);
   }
