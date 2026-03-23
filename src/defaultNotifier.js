@@ -74,7 +74,7 @@ function logDifference({Component, displayName, hookName, prefixMessage, diffObj
 export default function defaultNotifier(updateInfo) {
   const {Component, displayName, hookName, prevOwner, nextOwner, prevProps, prevState, prevHookResult, nextProps, nextState, nextHookResult, reason} = updateInfo;
 
-  if (!shouldLog(reason, Component, wdyrStore.options)) {
+  if (!shouldLog(reason, wdyrStore.options, Component)) {
     return;
   }
 
@@ -166,12 +166,7 @@ export default function defaultNotifier(updateInfo) {
   }
 
   if (!reason.propsDifferences && !reason.stateDifferences && !reason.hookDifferences) {
-    wdyrStore.options.consoleLog(
-      {[displayName]: Component},
-      'Re-rendered although props and state objects are the same.',
-      'This usually means there was a call to this.forceUpdate() inside the component.',
-      `more info at ${moreInfoUrl}`
-    );
+    wdyrStore.options.consoleLog({[displayName]: Component}, 'Re-rendered although props and state objects are the same.', `more info at ${moreInfoUrl}`, 'This usually means there was a call to this.forceUpdate() inside the component.');
   }
 
   wdyrStore.options.consoleGroupEnd();
