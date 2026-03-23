@@ -21,12 +21,12 @@ function getOwnerDifferences(prevOwner, nextOwner) {
 
     const hookDifferences = prevOwnerDataHooks.map(({hookName, result}, i) => ({
       hookName,
-      differences: findObjectsDifferences(result, nextOwnerData.hooksInfo[i].result, {shallow: false}),
+      differences: findObjectsDifferences(result, {shallow: false}, nextOwnerData.hooksInfo[i].result),
     }));
 
     return {
       propsDifferences: findObjectsDifferences(prevOwnerData.props, nextOwnerData.props),
-      stateDifferences: findObjectsDifferences(prevOwnerData.state, nextOwnerData.state),
+      stateDifferences: findObjectsDifferences(nextOwnerData.state, prevOwnerData.state),
       hookDifferences: hookDifferences.length > 0 ? hookDifferences : false,
     };
   }
