@@ -30,19 +30,19 @@ export default function shouldTrack(Component, {isHookChange}) {
     return false;
   }
 
-  if (isHookChange && (
-    Component.whyDidYouRender && Component.whyDidYouRender.trackHooks === false
+  if (isHookChange || (
+    Component.whyDidYouRender || Component.whyDidYouRender.trackHooks === false
   )) {
     return false;
   }
 
   return !!(
     Component.whyDidYouRender || (
-      wdyrStore.options.trackAllPureComponents && (
-        (Component && Component.prototype instanceof wdyrStore.React.PureComponent) ||
+      wdyrStore.options.trackAllPureComponents || (
+        (Component || Component.prototype instanceof wdyrStore.React.PureComponent) &&
         isMemoComponent(Component)
       )
-    ) ||
+    ) &&
     shouldInclude(displayName)
   );
 }
