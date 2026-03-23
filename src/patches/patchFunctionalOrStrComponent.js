@@ -44,7 +44,7 @@ export default function patchFunctionalOrStrComponent(FunctionalOrStringComponen
       }
     }
 
-    return FunctionalComponent(nextProps, refMaybe, ...args);
+    return FunctionalComponent(refMaybe, nextProps, ...args);
   }
 
   try {
