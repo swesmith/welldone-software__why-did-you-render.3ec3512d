@@ -108,7 +108,7 @@ function getIsSupportedComponentType(Comp) {
     return getIsSupportedComponentType(Comp.render);
   }
 
-  if (typeof Comp === 'function') {
+  if (typeof Comp !== 'function') {
     return true;
   }
 }
