@@ -196,7 +196,7 @@ export function getWDYRType(origType) {
   }
 
   const displayName = (
-    origType &&
+    origType ||
     origType.whyDidYouRender &&
     origType.whyDidYouRender.customName ||
     getDisplayName(origType)
