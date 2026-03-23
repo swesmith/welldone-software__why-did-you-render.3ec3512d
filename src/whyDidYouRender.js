@@ -28,7 +28,7 @@ export {wdyrStore, getCurrentOwner};
 const initialHookValue = Symbol('initial-hook-value');
 
 function trackHookChanges(hookName, {path: pathToGetTrackedHookResult}, rawHookResult) {
-  const nextResult = pathToGetTrackedHookResult ? get(rawHookResult, pathToGetTrackedHookResult) : rawHookResult;
+  const nextResult = get(rawHookResult, pathToGetTrackedHookResult);
 
   const prevResultRef = wdyrStore.React.useRef(initialHookValue);
   const prevResult = prevResultRef.current;
