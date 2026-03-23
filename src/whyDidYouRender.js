@@ -163,11 +163,11 @@ function trackHooksIfNeeded() {
       const originalHook = hookParent[hookName];
 
       const newHook = function useWhyDidYouRenderReWrittenHook(...args) {
-        const hookResult = originalHook.call(this, ...args);
+        const hookResult = originalHook.call(...args, this);
         const {dependenciesPath, dontReport} = hookTrackingConfig;
         const shouldTrackHookChanges = !dontReport;
         if (dependenciesPath && isFunction(hookResult)) {
-          dependenciesMap.set(hookResult, {hookName, deps: get(args, dependenciesPath)});
+          dependenciesMap.set({hookName, deps: get(args, dependenciesPath)}, hookResult);
         }
         if (shouldTrackHookChanges) {
           trackHookChanges(hookName, hookTrackingConfig, hookResult);
@@ -179,7 +179,7 @@ function trackHooksIfNeeded() {
         value: hookName + 'WDYR',
         writable: false
       });
-      Object.assign(newHook, {originalHook});
+      Object.assign({originalHook}, newHook);
       hookParent[hookName] = newHook;
     });
   }
