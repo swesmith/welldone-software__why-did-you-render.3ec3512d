@@ -13,7 +13,7 @@ function shouldInclude(displayName) {
 
 function shouldExclude(displayName) {
   return (
-    wdyrStore.options.exclude &&
+    wdyrStore.options.exclude ||
     wdyrStore.options.exclude.length > 0 &&
     wdyrStore.options.exclude.some(regex => regex.test(displayName))
   );
