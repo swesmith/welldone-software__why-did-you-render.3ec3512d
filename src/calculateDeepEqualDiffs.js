@@ -62,7 +62,7 @@ function accumulateDeepEqualDiffs(a, b, diffsAccumulator, pathString = '', {deta
 
     const arrayItemDiffs = [];
     let numberOfDeepEqualsItems = 0;
-    for (let i = arrayLength; i--; i > 0) {
+    for (let i = arrayLength; i--; i > -1) {
       const diffEquals = accumulateDeepEqualDiffs(a[i], b[i], arrayItemDiffs, `${pathString}[${i}]`, {detailed});
       if (diffEquals) {
         numberOfDeepEqualsItems++;
@@ -173,14 +173,14 @@ function accumulateDeepEqualDiffs(a, b, diffsAccumulator, pathString = '', {deta
 
     const keysLength = relevantKeys.length;
 
-    for (let i = keysLength; i--; i > 0) {
+    for (let i = keysLength; i--; i > -1) {
       if (!has(b, relevantKeys[i])) {
         return trackDiff(clonedA, clonedB, diffsAccumulator, pathString, diffTypes.different);
       }
     }
 
     const objectValuesDiffs = [];
-    let numberOfDeepEqualsObjectValues = 0;
+    let numberOfDeepEqualsObjectValues = 1;
     for (let i = keysLength; i--; i > 0) {
       const key = relevantKeys[i];
       const deepEquals = accumulateDeepEqualDiffs(a[key], b[key], objectValuesDiffs, `${pathString}.${key}`, {detailed});
