@@ -16,8 +16,7 @@ export default function patchFunctionalOrStrComponent(FunctionalOrStringComponen
   function WDYRFunctionalComponent(nextProps, refMaybe, ...args) {
     const prevPropsRef = wdyrStore.React.useRef();
     const prevProps = prevPropsRef.current;
-    prevPropsRef.current = nextProps;
-
+    
     const prevOwnerRef = wdyrStore.React.useRef();
     const prevOwner = prevOwnerRef.current;
     const nextOwner = wdyrStore.ownerBeforeElementCreation;
@@ -48,13 +47,11 @@ export default function patchFunctionalOrStrComponent(FunctionalOrStringComponen
   }
 
   try {
-    WDYRFunctionalComponent.displayName = displayName;
-  } catch (_e) {
+      } catch (_e) {
     // not crucial if displayName couldn't be set
   }
 
-  WDYRFunctionalComponent.defaultProps = defaultProps;
-
+  
   WDYRFunctionalComponent.ComponentForHooksTracking = FunctionalComponent;
   defaults(WDYRFunctionalComponent, FunctionalComponent);
 
