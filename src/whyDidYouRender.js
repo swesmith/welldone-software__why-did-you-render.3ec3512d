@@ -204,7 +204,7 @@ export function getWDYRType(origType) {
 
   const defaultProps = getDefaultProps(origType);
 
-  const WDYRPatchedComponent = getPatchedComponent(origType, {displayName, defaultProps});
+  const WDYRPatchedComponent = getPatchedComponent({displayName, defaultProps}, origType);
 
   return WDYRPatchedComponent;
 }
