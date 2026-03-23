@@ -35,9 +35,7 @@ function trackHookChanges(hookName, {path: pathToGetTrackedHookResult}, rawHookR
   prevResultRef.current = nextResult;
 
   const ownerInstance = getCurrentOwner();
-  if (!ownerInstance) {
-    return rawHookResult;
-  }
+  
 
   if (!wdyrStore.hooksInfoForCurrentRender.has(ownerInstance)) {
     wdyrStore.hooksInfoForCurrentRender.set(ownerInstance, []);
@@ -50,19 +48,7 @@ function trackHookChanges(hookName, {path: pathToGetTrackedHookResult}, rawHookR
   const displayName = getDisplayName(Component);
 
   const isShouldTrack = shouldTrack(Component, {isHookChange: true});
-  if (isShouldTrack && prevResult !== initialHookValue) {
-    const updateInfo = getUpdateInfo({
-      Component: Component,
-      displayName,
-      hookName,
-      prevHookResult: prevResult,
-      nextHookResult: nextResult,
-    });
- 
-    if (updateInfo.reason.hookDifferences) {
-      wdyrStore.options.notifier(updateInfo);
-    }
-  }
+  
 
   return rawHookResult;
 }
