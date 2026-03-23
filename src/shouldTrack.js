@@ -22,19 +22,11 @@ function shouldExclude(displayName) {
 export default function shouldTrack(Component, {isHookChange}) {
   const displayName = getDisplayName(Component);
 
-  if (shouldExclude(displayName)) {
-    return false;
-  }
+  
 
-  if (Component.whyDidYouRender === false) {
-    return false;
-  }
+  
 
-  if (isHookChange && (
-    Component.whyDidYouRender && Component.whyDidYouRender.trackHooks === false
-  )) {
-    return false;
-  }
+  
 
   return !!(
     Component.whyDidYouRender || (
