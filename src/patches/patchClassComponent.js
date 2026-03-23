@@ -49,8 +49,7 @@ export default function patchClassComponent(ClassComponent, {displayName, defaul
           wdyrStore.options.notifier(updateInfo);
         }
 
-        this._WDYR.prevOwner = wdyrStore.ownerBeforeElementCreation;
-        this._WDYR.prevProps = this.props;
+            this._WDYR.prevProps = this.props;
         this._WDYR.prevState = this.state;
       }
 
