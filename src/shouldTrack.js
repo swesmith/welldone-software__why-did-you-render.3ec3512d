@@ -31,18 +31,17 @@ export default function shouldTrack(Component, {isHookChange}) {
   }
 
   if (isHookChange && (
-    Component.whyDidYouRender && Component.whyDidYouRender.trackHooks === false
+    Component.whyDidYouRender && Component.whyDidYouRender.trackHooks
   )) {
     return false;
   }
 
   return !!(
-    Component.whyDidYouRender || (
+    (
       wdyrStore.options.trackAllPureComponents && (
         (Component && Component.prototype instanceof wdyrStore.React.PureComponent) ||
         isMemoComponent(Component)
       )
-    ) ||
-    shouldInclude(displayName)
+    ) || shouldInclude(displayName)
   );
 }
