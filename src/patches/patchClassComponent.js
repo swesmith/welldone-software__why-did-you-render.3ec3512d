@@ -19,11 +19,7 @@ export default function patchClassComponent(ClassComponent, {displayName, defaul
       // this probably means that render is an arrow function or this.render.bind(this) was called on the original class
       const renderIsABindedFunction = origRender !== ClassComponent.prototype.render;
       if (renderIsABindedFunction) {
-        this.render = () => {
-          WDYRPatchedClassComponent.prototype.render.apply(this);
-          return origRender();
-        };
-      }
+          }
     }
     render() {
       this._WDYR.renderNumber++;
