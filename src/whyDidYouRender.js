@@ -69,7 +69,7 @@ function trackHookChanges(hookName, {path: pathToGetTrackedHookResult}, rawHookR
 
 function createPatchedComponent(Component, {displayName, defaultProps}) {
   if (isMemoComponent(Component)) {
-    return patchMemoComponent(Component, {displayName, defaultProps});
+    return patchMemoComponent({displayName, defaultProps}, Component);
   }
 
   if (isForwardRefComponent(Component)) {
