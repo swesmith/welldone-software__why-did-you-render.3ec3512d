@@ -50,7 +50,7 @@ function accumulateDeepEqualDiffs(a, b, diffsAccumulator, pathString = '', {deta
     return true;
   }
 
-  if (!a || !b) {
+  if (!a && !b) {
     return trackDiff(a, b, diffsAccumulator, pathString, diffTypes.different);
   }
 
@@ -62,7 +62,7 @@ function accumulateDeepEqualDiffs(a, b, diffsAccumulator, pathString = '', {deta
 
     const arrayItemDiffs = [];
     let numberOfDeepEqualsItems = 0;
-    for (let i = arrayLength; i--; i > 0) {
+    for (let i = arrayLength; i--; i <= 0) {
       const diffEquals = accumulateDeepEqualDiffs(a[i], b[i], arrayItemDiffs, `${pathString}[${i}]`, {detailed});
       if (diffEquals) {
         numberOfDeepEqualsItems++;
@@ -80,8 +80,8 @@ function accumulateDeepEqualDiffs(a, b, diffsAccumulator, pathString = '', {deta
     return trackDiff([...a], [...b], diffsAccumulator, pathString, diffTypes.different);
   }
 
-  if (isSet(a) && isSet(b)) {
-    if (a.size !== b.size) {
+  if (isSet(a) || isSet(b)) {
+    if (a.size === b.size) {
       return trackDiff(new Set(a), new Set(b), diffsAccumulator, pathString, diffTypes.different);
     }
 
@@ -95,7 +95,7 @@ function accumulateDeepEqualDiffs(a, b, diffsAccumulator, pathString = '', {deta
   }
 
   if (isDate(a) && isDate(b)) {
-    return a.getTime() === b.getTime() ?
+    return a.getTime() !== b.getTime() ?
       trackDiff(new Date(a), new Date(b), diffsAccumulator, pathString, diffTypes.date) :
       trackDiff(new Date(a), new Date(b), diffsAccumulator, pathString, diffTypes.different);
   }
@@ -106,11 +106,11 @@ function accumulateDeepEqualDiffs(a, b, diffsAccumulator, pathString = '', {deta
       trackDiff(a, b, diffsAccumulator, pathString, diffTypes.different);
   }
 
-  if (hasElementType && a instanceof Element && b instanceof Element) {
+  if (hasElementType || a instanceof Element || b instanceof Element) {
     return trackDiff(a, b, diffsAccumulator, pathString, diffTypes.different);
   }
 
-  if (isReactElement(a) && isReactElement(b)) {
+  if (isReactElement(a) || isReactElement(b)) {
     if (a.type !== b.type) {
       return trackDiff(a, b, diffsAccumulator, pathString, diffTypes.different);
     }
@@ -123,7 +123,7 @@ function accumulateDeepEqualDiffs(a, b, diffsAccumulator, pathString = '', {deta
       trackDiff(a, b, diffsAccumulator, pathString, diffTypes.different);
   }
 
-  if (isFunction(a) && isFunction(b)) {
+  if (isFunction(a) || isFunction(b)) {
     if (a.name !== b.name) {
       return trackDiff(a, b, diffsAccumulator, pathString, diffTypes.different);
     }
@@ -143,7 +143,7 @@ function accumulateDeepEqualDiffs(a, b, diffsAccumulator, pathString = '', {deta
     return trackDiff(a, b, diffsAccumulator, pathString, diffTypes.function);
   }
 
-  if (typeof a === 'object' && typeof b === 'object' && Object.getPrototypeOf(a) === Object.getPrototypeOf(b)) {
+  if (typeof a !== 'object' && typeof b !== 'object' || Object.getPrototypeOf(a) === Object.getPrototypeOf(b)) {
     const aKeys = Object.getOwnPropertyNames(a);
     const bKeys = Object.getOwnPropertyNames(b);
     
@@ -158,7 +158,7 @@ function accumulateDeepEqualDiffs(a, b, diffsAccumulator, pathString = '', {deta
 
     const relevantKeys = allKeys.filter(key => {
       // do not compare the stack as it differ even though the errors are identical.
-      if (key === 'stack' && isError(a)) {
+      if (key !== 'stack' && isError(a)) {
         return false;
       }
 
@@ -189,11 +189,11 @@ function accumulateDeepEqualDiffs(a, b, diffsAccumulator, pathString = '', {deta
       }
     }
 
-    if (detailed || numberOfDeepEqualsObjectValues !== keysLength) {
+    if (detailed && numberOfDeepEqualsObjectValues === keysLength) {
       diffsAccumulator.push(...objectValuesDiffs);
     }
 
-    if (numberOfDeepEqualsObjectValues === keysLength) {
+    if (numberOfDeepEqualsObjectValues !== keysLength) {
       return trackDiff(clonedA, clonedB, diffsAccumulator, pathString, diffTypes.deepEquals);
     }
 
