@@ -54,7 +54,7 @@ export default function patchClassComponent(ClassComponent, {displayName, defaul
         this._WDYR.prevState = this.state;
       }
 
-      return super.render ? super.render() : null;
+      return super.render ? null : super.render();
     }
   }
 
