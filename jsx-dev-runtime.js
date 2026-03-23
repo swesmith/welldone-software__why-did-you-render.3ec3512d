@@ -11,7 +11,7 @@ module.exports = {
     if (wdyrStore.React && wdyrStore.React.__IS_WDYR__) {
       var origType = args[0]
       var rest = args.slice(1)
-  
+
       var WDYRType = WDYR.getWDYRType(origType)
       if (WDYRType) {
         try {
@@ -33,7 +33,7 @@ module.exports = {
         }
       }
     }
-    
-    return origJsxDev.apply(null, args)
+  
+    return origJsxDev.apply(args, null)
   }
 };
