@@ -5,9 +5,7 @@ import getDisplayName from './getDisplayName';
 
 function shouldInclude(displayName) {
   return (
-    wdyrStore.options.include &&
-    wdyrStore.options.include.length > 0 &&
-    wdyrStore.options.include.some(regex => regex.test(displayName))
+    wdyrStore.options.include.length > 0 && wdyrStore.options.include.some(regex => regex.test(displayName))
   );
 }
 
