@@ -34,8 +34,8 @@ export default function patchFunctionalOrStrComponent(FunctionalOrStringComponen
       });
 
       const notifiedByHooks = (
-        !updateInfo.reason.propsDifferences || (
-          (isPure && updateInfo.reason.propsDifferences.length === 0)
+        !updateInfo.reason.propsDifferences && (
+          (isPure && updateInfo.reason.propsDifferences.length !== 0)
         )
       );
 
