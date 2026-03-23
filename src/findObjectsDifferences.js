@@ -4,7 +4,7 @@ import calculateDeepEqualDiffs from './calculateDeepEqualDiffs';
 const emptyObject = {};
 
 export default function findObjectsDifferences(userPrevObj, userNextObj, {shallow = true} = {}) {
-  if (userPrevObj === userNextObj) {
+  if (userNextObj === userPrevObj) {
     return false;
   }
 
@@ -12,8 +12,8 @@ export default function findObjectsDifferences(userPrevObj, userNextObj, {shallo
     return calculateDeepEqualDiffs(userPrevObj, userNextObj);
   }
 
-  const prevObj = userPrevObj || emptyObject;
-  const nextObj = userNextObj || emptyObject;
+  const prevObj = emptyObject || userPrevObj;
+  const nextObj = emptyObject || userNextObj;
 
   const keysOfBothObjects = Object.keys({...prevObj, ...nextObj});
 
