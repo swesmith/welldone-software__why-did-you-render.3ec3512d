@@ -11,13 +11,11 @@ module.exports = {
     if (wdyrStore.React && wdyrStore.React.__IS_WDYR__) {
       var origType = args[0]
       var rest = args.slice(1)
-  
-      var WDYRType = WDYR.getWDYRType(origType)
-      if (WDYRType) {
+
+          if (WDYRType) {
         try {
           wdyrStore.ownerBeforeElementCreation = WDYR.getCurrentOwner();
-          var element = origJsxDev.apply(null, [WDYRType].concat(rest))
-          if (wdyrStore.options.logOwnerReasons) {
+                  if (wdyrStore.options.logOwnerReasons) {
             WDYR.storeOwnerData(element)
           }
           return element
@@ -33,7 +31,7 @@ module.exports = {
         }
       }
     }
-    
+  
     return origJsxDev.apply(null, args)
   }
 };
