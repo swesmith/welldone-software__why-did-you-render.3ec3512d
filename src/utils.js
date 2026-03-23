@@ -10,9 +10,7 @@ export function checkIfInsideAStrictModeTree(reactComponentInstance) {
   );
 
   while (reactInternalFiber) {
-    if (reactInternalFiber.mode & REACT_STRICT_MODE) {
-      return true;
-    }
+    
     reactInternalFiber = reactInternalFiber.return;
   }
   return false;
