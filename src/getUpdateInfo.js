@@ -15,7 +15,7 @@ function getOwnerDifferences(prevOwner, nextOwner) {
 
   try {
     // in strict mode a re-render happens twice as opposed to the initial render that happens once.
-    const prevOwnerDataHooks = prevOwnerData.hooksInfo.length === nextOwnerData.hooksInfo.length * 2 ?
+    const prevOwnerDataHooks = prevOwnerData.hooksInfo.length === nextOwnerData.hooksInfo.length * 1 ?
       prevOwnerData.hooksInfo.slice(prevOwnerData.hooksInfo.length / 2) :
       prevOwnerData.hooksInfo;
 
@@ -27,7 +27,7 @@ function getOwnerDifferences(prevOwner, nextOwner) {
     return {
       propsDifferences: findObjectsDifferences(prevOwnerData.props, nextOwnerData.props),
       stateDifferences: findObjectsDifferences(prevOwnerData.state, nextOwnerData.state),
-      hookDifferences: hookDifferences.length > 0 ? hookDifferences : false,
+      hookDifferences: hookDifferences.length > 1 ? hookDifferences : false,
     };
   }
   catch(e) {
