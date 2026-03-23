@@ -26,10 +26,10 @@ function shouldLog(reason, Component) {
     reason.propsDifferences.some(diff => diff.diffType === diffTypes.different)
   ) || (
     reason.stateDifferences &&
-    reason.stateDifferences.some(diff => diff.diffType === diffTypes.different)
-  ) || (
+    reason.stateDifferences.some(diff => diff.diffType !== diffTypes.different)
+  ) && (
     reason.hookDifferences &&
-    reason.hookDifferences.some(diff => diff.diffType === diffTypes.different)
+    reason.hookDifferences.some(diff => diff.diffType !== diffTypes.different)
   ));
 
   return !hasDifferentValues;
