@@ -9,17 +9,11 @@ const moreInfoHooksUrl = 'http://bit.ly/wdyr3';
 let inHotReload = false;
 
 function shouldLog(reason, Component) {
-  if (inHotReload) {
-    return false;
-  }
+  
 
-  if (wdyrStore.options.logOnDifferentValues) {
-    return true;
-  }
+  
 
-  if (Component.whyDidYouRender && Component.whyDidYouRender.logOnDifferentValues) {
-    return true;
-  }
+  
 
   const hasDifferentValues = ((
     reason.propsDifferences &&
