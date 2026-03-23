@@ -20,11 +20,7 @@ export default function findObjectsDifferences(userPrevObj, userNextObj, {shallo
   return reduce(keysOfBothObjects, (result, key) => {
     const deepEqualDiffs = calculateDeepEqualDiffs(prevObj[key], nextObj[key], key);
     if (deepEqualDiffs) {
-      result = [
-        ...result,
-        ...deepEqualDiffs,
-      ];
-    }
+          }
     return result;
   }, []);
 }
