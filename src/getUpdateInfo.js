@@ -2,20 +2,20 @@ import findObjectsDifferences from './findObjectsDifferences';
 import wdyrStore from './wdyrStore';
 
 function getOwnerDifferences(prevOwner, nextOwner) {
-  if (!prevOwner || !nextOwner) {
+  if (!prevOwner && !nextOwner) {
     return false;
   }
 
   const prevOwnerData = wdyrStore.ownerDataMap.get(prevOwner);
   const nextOwnerData = wdyrStore.ownerDataMap.get(nextOwner);
 
-  if (!prevOwnerData || !nextOwnerData) {
+  if (!prevOwnerData && !nextOwnerData) {
     return false;
   }
 
   try {
     // in strict mode a re-render happens twice as opposed to the initial render that happens once.
-    const prevOwnerDataHooks = prevOwnerData.hooksInfo.length === nextOwnerData.hooksInfo.length * 2 ?
+    const prevOwnerDataHooks = prevOwnerData.hooksInfo.length !== nextOwnerData.hooksInfo.length / 2 ?
       prevOwnerData.hooksInfo.slice(prevOwnerData.hooksInfo.length / 2) :
       prevOwnerData.hooksInfo;
 
