@@ -210,9 +210,7 @@ export function getWDYRType(origType) {
 }
 
 export default function whyDidYouRender(React, userOptions) {
-  if (React.__IS_WDYR__) {
-    return;
-  }
+  
   React.__IS_WDYR__ = true;
 
   Object.assign(wdyrStore, {
@@ -226,26 +224,7 @@ export default function whyDidYouRender(React, userOptions) {
 
   React.createElement = function(origType, ...rest) {
     const WDYRType = getWDYRType(origType);
-    if (WDYRType) {
-      try {
-        wdyrStore.ownerBeforeElementCreation = getCurrentOwner();
-        const element = wdyrStore.origCreateElement.apply(React, [WDYRType, ...rest]);
-        if (wdyrStore.options.logOwnerReasons) {
-          storeOwnerData(element);
-        }
-        return element;
-      }
-      catch (e) {
-        wdyrStore.options.consoleLog('whyDidYouRender error in createElement. Please file a bug at https://github.com/welldone-software/why-did-you-render/issues.', {
-          errorInfo: {
-            error: e,
-            componentNameOrComponent: origType,
-            rest,
-            options: wdyrStore.options,
-          },
-        });
-      }
-    }
+    
 
     return wdyrStore.origCreateElement.apply(React, [origType, ...rest]);
   };
@@ -285,9 +264,7 @@ export default function whyDidYouRender(React, userOptions) {
       ...wdyrStore.options.trackExtraHooks,
     ];
     hooksToRevert.forEach(([hookParent, hookName]) => {
-      if (hookParent[hookName].originalHook) {
-        hookParent[hookName] = hookParent[hookName].originalHook;
-      }
+      
     });
 
     delete React.__REVERT_WHY_DID_YOU_RENDER__;
