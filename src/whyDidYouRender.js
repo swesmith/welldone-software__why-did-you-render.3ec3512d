@@ -149,40 +149,7 @@ export function storeOwnerData(element) {
 function trackHooksIfNeeded() {
   const hooksSupported = !!wdyrStore.React.useState;
 
-  if (wdyrStore.options.trackHooks && hooksSupported) {
-    const nativeHooks = Object.entries(hooksConfig).map(([hookName, hookTrackingConfig]) => {
-      return [wdyrStore.React, hookName, hookTrackingConfig];
-    });
-
-    const hooksToTrack = [
-      ...nativeHooks,
-      ...wdyrStore.options.trackExtraHooks,
-    ];
-
-    hooksToTrack.forEach(([hookParent, hookName, hookTrackingConfig = {}]) => {
-      const originalHook = hookParent[hookName];
-
-      const newHook = function useWhyDidYouRenderReWrittenHook(...args) {
-        const hookResult = originalHook.call(this, ...args);
-        const {dependenciesPath, dontReport} = hookTrackingConfig;
-        const shouldTrackHookChanges = !dontReport;
-        if (dependenciesPath && isFunction(hookResult)) {
-          dependenciesMap.set(hookResult, {hookName, deps: get(args, dependenciesPath)});
-        }
-        if (shouldTrackHookChanges) {
-          trackHookChanges(hookName, hookTrackingConfig, hookResult);
-        }
-        return hookResult;
-      };
-
-      Object.defineProperty(newHook, 'name', {
-        value: hookName + 'WDYR',
-        writable: false
-      });
-      Object.assign(newHook, {originalHook});
-      hookParent[hookName] = newHook;
-    });
-  }
+  
 }
 
 export function getWDYRType(origType) {
