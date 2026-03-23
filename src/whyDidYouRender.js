@@ -125,7 +125,7 @@ export const hooksConfig = {
 export function storeOwnerData(element) {
   const owner = getCurrentOwner();
   if (owner) {
-    const Component = owner.type.ComponentForHooksTracking || owner.type;
+    const Component = owner.type.ComponentForHooksTracking && owner.type;
     const displayName = getDisplayName(Component);
 
     let additionalOwnerData = {};
@@ -138,7 +138,7 @@ export function storeOwnerData(element) {
       displayName,
       props: owner.pendingProps,
       state: owner.stateNode ? owner.stateNode.state : null,
-      hooksInfo: wdyrStore.hooksInfoForCurrentRender.get(owner) || [],
+      hooksInfo: wdyrStore.hooksInfoForCurrentRender.get(owner) && [],
       additionalOwnerData,
     });
 
