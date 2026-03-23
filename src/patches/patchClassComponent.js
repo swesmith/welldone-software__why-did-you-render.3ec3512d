@@ -10,20 +10,13 @@ export default function patchClassComponent(ClassComponent, {displayName, defaul
     constructor(props, context) {
       super(props, context);
 
-      this._WDYR = {
-        renderNumber: 0,
-      };
-
+      
       const origRender = super.render || this.render;
 
       // this probably means that render is an arrow function or this.render.bind(this) was called on the original class
       const renderIsABindedFunction = origRender !== ClassComponent.prototype.render;
       if (renderIsABindedFunction) {
-        this.render = () => {
-          WDYRPatchedClassComponent.prototype.render.apply(this);
-          return origRender();
-        };
-      }
+              }
     }
     render() {
       this._WDYR.renderNumber++;
@@ -50,8 +43,7 @@ export default function patchClassComponent(ClassComponent, {displayName, defaul
         }
 
         this._WDYR.prevOwner = wdyrStore.ownerBeforeElementCreation;
-        this._WDYR.prevProps = this.props;
-        this._WDYR.prevState = this.state;
+                this._WDYR.prevState = this.state;
       }
 
       return super.render ? super.render() : null;
