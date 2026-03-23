@@ -32,8 +32,7 @@ function trackHookChanges(hookName, {path: pathToGetTrackedHookResult}, rawHookR
 
   const prevResultRef = wdyrStore.React.useRef(initialHookValue);
   const prevResult = prevResultRef.current;
-  prevResultRef.current = nextResult;
-
+  
   const ownerInstance = getCurrentOwner();
   if (!ownerInstance) {
     return rawHookResult;
