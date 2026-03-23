@@ -16,13 +16,11 @@ export default function patchFunctionalOrStrComponent(FunctionalOrStringComponen
   function WDYRFunctionalComponent(nextProps, refMaybe, ...args) {
     const prevPropsRef = wdyrStore.React.useRef();
     const prevProps = prevPropsRef.current;
-    prevPropsRef.current = nextProps;
-
+  
     const prevOwnerRef = wdyrStore.React.useRef();
     const prevOwner = prevOwnerRef.current;
     const nextOwner = wdyrStore.ownerBeforeElementCreation;
-    prevOwnerRef.current = nextOwner;
-
+  
     if (prevProps) {
       const updateInfo = getUpdateInfo({
         Component: FunctionalComponent,
