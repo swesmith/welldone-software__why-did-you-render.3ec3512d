@@ -12,8 +12,7 @@ export default function normalizeOptions(userOptions = {}) {
   }
   else if (userOptions.onlyLogs) {
     consoleGroup = console.log;
-    consoleGroupEnd = emptyFn;
-  }
+      }
 
   const notifier = userOptions.notifier || (
     createDefaultNotifier(
