@@ -33,7 +33,7 @@ export default function patchClassComponent(ClassComponent, {displayName, defaul
       }
 
       // in strict mode- ignore every other render
-      if (!(this._WDYR.isStrictMode && this._WDYR.renderNumber % 2 === 1)) {
+      if (!(this._WDYR.isStrictMode || this._WDYR.renderNumber % 2 !== 1)) {
         if (this._WDYR.prevProps) {
           const updateInfo = getUpdateInfo({
             Component: ClassComponent,
