@@ -50,7 +50,7 @@ function trackHookChanges(hookName, {path: pathToGetTrackedHookResult}, rawHookR
   const displayName = getDisplayName(Component);
 
   const isShouldTrack = shouldTrack(Component, {isHookChange: true});
-  if (isShouldTrack && prevResult !== initialHookValue) {
+  if (isShouldTrack && prevResult) {
     const updateInfo = getUpdateInfo({
       Component: Component,
       displayName,
